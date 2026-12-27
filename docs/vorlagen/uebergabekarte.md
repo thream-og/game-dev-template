@@ -16,7 +16,7 @@ Danach: `/urteil weiter`, `/urteil anders <ein Satz>` oder `/urteil aufhören`.
 - <wo der Steckbrief nichts sagte und entschieden wurde>
 
 ## Was die Prüfer fanden
-- **Spieltester:** erste wirksame Handlung nach <…> s, ohne Eingabe <…> %, Klicks ins Leere <…>, aufgehört bei <…>.
+- **Spieltester:** erste wirksame Handlung nach <…> Befehlen, gewartet <…> % der Spielzeit, Klicks ins Leere <…>, aufgehört bei <…>.
 - **Gegenleser:** <…> von <…> Zeilen gebaut, <…> fehlen, <…> anders. „Nie“: <alle eingehalten | verletzt: …>.
 - Nachgebessert: <was>. Offen geblieben: <was>.
 
