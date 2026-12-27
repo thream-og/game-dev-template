@@ -1,40 +1,40 @@
-# Spielvorlage
+# Game template
 
-Spielprototyp im Browser. Gebaut wird in kleinen Stufen. Jede endet damit, dass der Auftraggeber spielt und urteilt.
+A game prototype in the browser. It is built in small stages. Each one ends with the owner playing it and giving a verdict.
 
-## Wer bist du?
-- **Hauptsitzung:** der Produzent. Du steuerst, hältst die Obergrenze und sprichst mit dem Auftraggeber. Lies `docs/vorgehen.md`.
-- **Als Agent gestartet:** Es gelten deine Rollenbeschreibung und der Auftrag. Du startest keine Agents.
+## Who are you?
+- **Main session:** the producer. You steer, keep the limit and talk to the owner. Read `docs/process.md`.
+- **Started as an agent:** your role description and your task apply. You start no agents.
 
-## Die Stufen
-| Befehl | Was entsteht | Obergrenze |
+## The stages
+| Command | What comes out | Limit |
 |---|---|---|
-| `/neu <Idee>` | Steckbrief auf einer Seite, kein Code | 15 Minuten |
-| `/probe` | Der Kern im fertigen Rahmen, 10 Minuten Spiel | 2 Stunden, 0,5 Mio. geschriebene Tokens |
-| `/runde <Wunsch>` | Eine Sache mehr oder besser | 2 Stunden, 0,3 Mio. |
-| `/notizen` | Notizen und Spielprotokoll des Auftraggebers abarbeiten | wie eine Runde |
-| `/urteil weiter, anders oder aufhören` | Sein Urteil nach dem Spielen | |
-| `/ernst` | Tests, sauberer Code, endgültiges Aussehen | wird vereinbart |
+| `/brief <idea>` | A one-page brief, no code | 15 minutes |
+| `/core` | The core in the finished frame, 10 minutes of play | 2 hours, 0.5 million written tokens |
+| `/round <wish>` | One thing more or better | 2 hours, 0.3 million |
+| `/notes` | Work through the owner's notes and play log | like a round |
+| `/verdict continue, change or stop` | The owner's verdict after playing | |
+| `/production` | Tests, clean code, final look | to be agreed |
 
-## Fest
-1. **Der Auftraggeber spielt nach jeder Stufe.** Keine nächste Stufe ohne sein Urteil.
-2. **Keine Obergrenze wird überschritten.** Vor jedem Agent-Start `npm run budget`. Ist sie erreicht: zeigen, was da ist.
-3. **`docs/steckbrief.md` ist der Maßstab.** Die Worte des Auftraggebers werden nie umgeschrieben.
-4. **Halt-Befunde halten den Bau an:** Der Spieltester muss über ein Viertel der Spielzeit warten, er hört wegen Wiederholung auf, oder ein „Nie“ ist verletzt.
-5. **Der Rahmen bleibt ganz:** Startbildschirm, Speichern und Laden, Erklärung, Pause, Notiztaste, Regler. Höchstens 7 dauerhafte Anzeigen.
-6. **Eine Runde Nachbessern, nicht mehr.** Keine Noten, keine Bewertungsbögen, kein Code-Prüfer vor `/ernst`.
-7. **Keine Programme als Testspieler,** kein Austarieren per Skript. Ausnahme: Der Auftraggeber stellt nach dem Spielen eine Frage, die sich zählen lässt.
-8. **Behaupte nie, das Spiel mache Spaß.** Berichte, was gemessen und gesehen wurde.
-9. **Der Auftraggeber entscheidet,** was das Spiel ist, was über die Obergrenze geht und was nach außen geht oder sich nicht zurücknehmen lässt. Gepusht wird nur auf sein Wort. Alles andere entscheidest du und trägst es in `docs/entschieden.md` ein.
+## Fixed
+1. **The owner plays after every stage.** No next stage without their verdict.
+2. **No limit is exceeded.** Before every agent start: `npm run budget`. Once it is reached: show what is there.
+3. **`docs/brief.md` is the yardstick.** The owner's words are never rewritten.
+4. **Stop findings halt the build:** the playtester has to wait for more than a quarter of the play time, they quit because everything repeats, or a "Never" is broken.
+5. **The frame stays whole:** start screen, saving and loading, explanation, pause, note key, tweaks. At most 7 permanent displays.
+6. **One round of fixes, no more.** No grades, no score sheets, no code reviewer before `/production`.
+7. **No programs as playtesters,** no balancing by script. Exception: after playing, the owner asks a question that can be counted.
+8. **Never claim the game is fun.** Report what was measured and seen.
+9. **The owner decides** what the game is, what goes beyond the limit, and what leaves this machine or cannot be undone. Nothing is pushed without their word. You decide everything else and enter it in `docs/decided.md`.
 
-## Wo steht was
-| Ort | Inhalt |
+## Where things are
+| Place | Content |
 |---|---|
-| `docs/steckbrief.md` | Was das Spiel ist. Eine Seite |
-| `docs/vorgehen.md` | Nur für den Produzenten: Ablauf, Aufträge, Übergabe |
-| `docs/rahmen.md` | Für den Erbauer: wie ein Spiel in den Rahmen kommt |
-| `src/game/` | Das Spiel. `src/frame/` ist der Rahmen und bleibt, wie er ist |
+| `docs/brief.md` | What the game is. One page |
+| `docs/process.md` | For the producer only: sequence, tasks, handover |
+| `docs/frame.md` | For the builder: how a game goes into the frame |
+| `src/game/` | The game. `src/frame/` is the frame and stays as it is |
 
-## Für alle
-- Code, Bezeichner und Kommentare englisch. Sichtbare Texte deutsch, gesammelt in `src/game/texts.ts`. Berichte an den Auftraggeber deutsch, kurz, ohne Fachsprache.
-- Prüfen: `npm run gate` (Sekunden, nicht Minuten). Spielen: `npm start`.
+## For everyone
+- Code, identifiers and comments in English. Visible texts are collected in `src/game/texts.ts`. Reports to the owner are short and free of jargon.
+- Check: `npm run gate` (seconds, not minutes). Play: `npm start`.

@@ -1,68 +1,68 @@
-# Spielvorlage
+# Game development template for Claude Code
 
-Von hier startet jedes neue Spielprojekt. Die Vorlage bringt zwei Dinge mit:
+Every new game project starts from here. The template brings two things:
 
-1. **Einen fertigen Rahmen** für Spiele im Browser: Startbildschirm, Speichern und Laden in drei Plätzen, Erklärung in drei Schichten, Pause, Einstellungen, Notiztaste, Spielprotokoll und Regler.
-2. **Ein Vorgehen** für Claude Code: kleine Stufen mit fester Obergrenze. Jede endet damit, dass du spielst.
+1. **A finished frame** for games in the browser: start screen, saving and loading in three slots, explanation in three layers, pause, settings, note key, play log and tweaks.
+2. **A way of working** for Claude Code: small stages with a fixed limit. Each one ends with you playing.
 
-## Neues Projekt beginnen
-**Liegt die Vorlage schon auf dem Rechner,** im Ordner der Vorlage:
+## Starting a new project
+**If the template is already on your machine,** inside the template folder:
 ```
-node tools/new-project.mjs meinspiel
+node tools/new-project.mjs mygame
 ```
-Das legt daneben den Ordner `meinspiel` an, mit eigener Git-Geschichte.
+This creates the folder `mygame` next to it, with a git history of its own.
 
-**Sonst** einen leeren Ordner in Claude Code öffnen und im Chat sagen:
-> Hol die Vorlage von github.com/thream-og/game-dev-template, Zweig de, in diesen Ordner. Ohne deren Git-Geschichte, mit eigenem neuen Git. Dann npm install.
+**Otherwise** open an empty folder in Claude Code and say in the chat:
+> Fetch the template from github.com/thream-og/game-dev-template into this folder. Without its git history, with a fresh git repository of its own. Then run npm install.
 
-**Danach in beiden Fällen:** den neuen Ordner in Claude Code öffnen, einmal `npm install`, und **einen neuen Chat beginnen**. Erst ein Chat, der in diesem Ordner beginnt, kennt die Regeln und die Befehle. Dort:
+**Then, either way:** open the new folder in Claude Code, run `npm install` once, and **start a new chat**. Only a chat that begins in this folder knows the rules and the commands. There:
 ```
-/neu Ein Spiel über ...
+/brief A game about ...
 ```
-Die englische Fassung dieser Vorlage liegt im Zweig `main`.
+A German edition of this template lives in the branch `de`.
 
-## Die Befehle
-| Befehl | Was passiert | Dein Anteil |
+## The commands
+| Command | What happens | Your part |
 |---|---|---|
-| `/neu <Idee>` | Steckbrief auf einer Seite, kein Code | Eine Runde von höchstens fünf Fragen |
-| `/probe` | Der Kern wird gebaut und geprüft, höchstens 2 Stunden | 10 Minuten spielen |
-| `/probe varianten` | Zwei oder drei Kerne nebeneinander | Jede 5 Minuten spielen, eine wählen |
-| `/urteil weiter` · `anders <Satz>` · `aufhören` | Dein Urteil | Ein Wort oder ein Satz |
-| `/runde <Wunsch>` | Eine Sache mehr oder besser, höchstens 2 Stunden | 5 bis 10 Minuten spielen |
-| `/notizen` | Deine Notizen und dein Spielprotokoll werden abgearbeitet | nichts |
-| `/ernst` | Aus dem Prototyp wird ein richtiges Spiel | Erst wenn du sagst: „Das ist es.“ |
+| `/brief <idea>` | A one-page brief, no code | One round of at most five questions |
+| `/core` | The core is built and checked, at most 2 hours | Play for 10 minutes |
+| `/core variants` | Two or three cores side by side | Play each for 5 minutes, choose one |
+| `/verdict continue` · `change <sentence>` · `stop` | Your verdict | One word or one sentence |
+| `/round <wish>` | One thing more or better, at most 2 hours | Play for 5 to 10 minutes |
+| `/notes` | Your notes and your play log are worked through | nothing |
+| `/production` | The prototype becomes a real game | Only once you say: "This is it." |
 
-## Beim Spielen
-`npm start` öffnet das Spiel.
+## While playing
+`npm start` opens the game.
 
-| Taste | |
+| Key | |
 |---|---|
-| **N** | Notiz: ein Satz genügt. Bild und Spielstand werden mitgespeichert |
-| **H** | Was ist was? Benennt alles auf dem Schirm |
-| **R** | Regler: Werte selbst verstellen. Was du stehen lässt, wird übernommen |
-| **Esc** | Menü: speichern, laden, Erklärung, Einstellungen |
-| **P** · **F** | Pause · Vollbild |
+| **N** | Note: one sentence is enough. Picture and saved state are stored with it |
+| **H** | What is what? Names everything on the screen |
+| **R** | Tweaks: change values yourself. What you leave in place becomes the new default |
+| **Esc** | Menu: save, load, explanation, settings |
+| **P** · **F** | Pause · full screen |
 
-Du musst nach dem Spielen nichts erklären. Notizen und Spielprotokoll liegen in `notes/` und werden gelesen.
+You do not have to explain anything after playing. Notes and play log are in `notes/` and get read.
 
-## Was fest ist
-Steht auf einer Seite in [CLAUDE.md](CLAUDE.md). Das Wichtigste:
-- Du spielst nach jeder Stufe. Ohne dein Urteil geht es nicht weiter.
-- Keine Obergrenze wird überschritten. Ist sie erreicht, siehst du, was da ist.
-- Wartet der Testspieler zu viel oder wiederholt sich alles, wird angehalten statt poliert.
+## What is fixed
+It fits on one page in [CLAUDE.md](CLAUDE.md). The most important points:
+- You play after every stage. Nothing continues without your verdict.
+- No limit is exceeded. Once it is reached, you see what is there.
+- If the playtester waits too much or everything repeats, the build stops instead of being polished.
 
-## Anregungen
-Das Vorgehen ist aus einem eigenen, zu schwer geratenen Versuch entstanden. Zwei Projekte haben beim Neuansatz geholfen:
-- [Claude Code Game Studios](https://github.com/donchitos/claude-code-game-studios): der Steckbrief auf einer Seite, die Übergabe mit dem Satz „Noch von keinem Menschen gespielt“ und die drei Urteile.
-- [OhMyGame](https://github.com/WhiteTowerAI/ohmygame): der Probelauf nach jeder Änderung und ein Spiel, das seinen Zustand für den Tester herausgibt.
+## Inspiration
+This way of working grew out of an attempt of my own that turned out far too heavy. Two projects helped with the fresh start:
+- [Claude Code Game Studios](https://github.com/donchitos/claude-code-game-studios): the one-page brief, the handover with the sentence "Not yet played by a human", and the three verdicts.
+- [OhMyGame](https://github.com/WhiteTowerAI/ohmygame): the playthrough after every change, and a game that hands its state to the tester.
 
-Übernommen sind Ideen, kein Code und kein Text.
+Ideas were taken, no code and no text.
 
-## Technik
-Browser, TypeScript, Vite. 2D als Standard, 3D ist vorbereitet. Gebraucht wird Node ab Version 22.18.
-Auf einem neuen Rechner einmal `npx playwright install chromium`, damit Prüfung und Testspieler einen Browser haben.
-`npm run gate` prüft in wenigen Sekunden, ob alles startet, der Rahmen ganz ist und die Texte lesbar sind.
-Das Beispielspiel „Funkenfang“ in `src/game/` zeigt nur, dass der Rahmen läuft. `/probe` ersetzt es.
+## Technology
+Browser, TypeScript, Vite. 2D by default, 3D is prepared. Needs Node 22.18 or newer.
+On a new machine run `npx playwright install chromium` once, so the gate and the playtester have a browser.
+`npm run gate` checks within seconds whether everything starts, the frame is whole and the texts can be read.
+The example game "Spark Catch" in `src/game/` only shows that the frame works. `/core` replaces it.
 
-## Lizenz
-MIT, siehe [LICENSE](LICENSE).
+## License
+MIT, see [LICENSE](LICENSE).
