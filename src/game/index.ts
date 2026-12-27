@@ -1,4 +1,4 @@
-// The example game: tiny on purpose. It shows how a game plugs into the frame. /probe replaces this folder.
+// The example game: tiny on purpose. It shows how a game plugs into the frame. The first build stage replaces this folder.
 import type { GameDefinition } from '../frame/types';
 import { litCount, newState, update, type State } from './rules';
 import { TEXT } from './texts';

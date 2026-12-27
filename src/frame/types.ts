@@ -12,7 +12,7 @@ export type SoundName = 'tap' | 'good' | 'bad' | 'win' | 'lose';
 /** A value the player can change while playing (key R). Read it with tweak(id), never cache it. */
 export interface TweakDef { id: string; label: string; min: number; max: number; step: number; value: number }
 
-/** One block of the "So spielst du" page. Keep the whole page to what fits on one screen. */
+/** One block of the "how to play" page. Keep the whole page to what fits on one screen. */
 export interface HowToSection { title: string; text: string }
 
 /** One hint of the guided first minutes. It disappears when the player has really done the thing. */
@@ -56,7 +56,7 @@ export interface ViewContext<S> extends Sim {
   act(name: string, change: (state: S) => boolean | void): boolean;
   /** Pointer events on the stage in logical coordinates. Return true if the click meant something. */
   onPointer(handler: (pointer: PointerInfo, state: S) => boolean | void): void;
-  /** A short line for the player, gone after a moment. For "why did nothing happen": "Die Laterne ist voll." */
+  /** A short line for the player, gone after a moment. For "why did nothing happen": "The lantern is full." */
   say(text: string): void;
   /** Keys the frame does not use itself. Return true if the key meant something. */
   onKey(handler: (code: string, state: S) => boolean | void): void;
