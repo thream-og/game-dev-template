@@ -1,0 +1,26 @@
+{
+  "model": "opus",
+  "fallbackModel": ["sonnet"],
+  "permissions": {
+    "allow": [
+      "Bash(npm run *)",
+      "Bash(npm install *)",
+      "Bash(npm ci)",
+      "Bash(npm start)",
+      "Bash(npx tsc *)",
+      "Bash(npx vitest *)",
+      "Bash(npx vite *)",
+      "Bash(npx playwright *)",
+      "Bash(node tools/*)",
+      "Bash(git status *)",
+      "Bash(git diff *)",
+      "Bash(git log *)",
+      "Bash(git add *)",
+      "Bash(git commit *)",
+      "Bash(git mv *)"
+    ],
+    "deny": [
+      "Read(./.env)"
+    ]
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "name": "spielvorlage",
+  "private": true,
+  "license": "MIT",
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "start": "vite --open",
+    "dev": "vite",
+    "build": "vite build",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "gate": "node tools/gate.mjs",
+    "play": "node tools/play.mjs",
+    "notizen": "node tools/notizen.mjs",
+    "kosten": "node tools/kosten.mjs",
+    "neues-projekt": "node tools/neues-projekt.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.66.1",
+    "typescript": "7.1.2",
+    "vite": "8.4.6",
+    "vitest": "5.1.2"
+  }
+}
