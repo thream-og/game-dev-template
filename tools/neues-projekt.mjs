@@ -17,7 +17,8 @@ fs.cpSync(ROOT, target, { recursive: true, filter: source => !skip.has(path.base
 const packageFile = path.join(target, 'package.json');
 fs.writeFileSync(packageFile, `${JSON.stringify({ ...JSON.parse(fs.readFileSync(packageFile, 'utf8')), name }, null, 2)}\n`);
 const git = (...args) => execFileSync('git', args, { cwd: target, stdio: 'pipe' });
-git('init', '-q', '-b', 'main');
+// GitHub creates new repositories with SHA-256. A local repository with the older SHA-1 cannot be pushed there.
+git('init', '-q', '-b', 'main', '--object-format=sha256');
 git('add', '-A');
 git('commit', '-q', '-m', 'Start from the game template');
 
@@ -25,3 +26,4 @@ console.log(`Angelegt: ${target}`);
 console.log('Weiter so:');
 console.log(`  1. Den Ordner in Claude Code öffnen und einmal "npm install" laufen lassen.`);
 console.log(`  2. /neu <deine Idee in deinen Worten>`);
+console.log('Für GitHub: dort ein leeres Repo anlegen (ohne README), dann "git remote add origin <Adresse>" und "git push -u origin main".');
