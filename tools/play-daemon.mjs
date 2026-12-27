@@ -32,7 +32,7 @@ const restartIdleTimer = () => { clearTimeout(idleTimer); idleTimer = setTimeout
 
 const number = (text, min, max, what) => {
   const value = Number(text);
-  if (!Number.isFinite(value) || value < min || value > max) throw new Error(`${what}: Zahl von ${min} bis ${max} erwartet`);
+  if (!Number.isFinite(value) || value < min || value > max) throw new Error(`${what}: expected a number from ${min} to ${max}`);
   return value;
 };
 const playTime = () => page.evaluate(() => window.__GAME__.playSeconds());
@@ -57,11 +57,11 @@ async function answer(words) {
       await page.mouse.move(x(2), y(3), { steps: 8 });
       await page.mouse.up();
       break;
-    case 'key': if (!args[0]) throw new Error('key: Taste fehlt, zum Beispiel Escape, h, Space, ArrowLeft'); await page.keyboard.press(args[0]); break;
+    case 'key': if (!args[0]) throw new Error('key: key missing, for example Escape, h, Space, ArrowLeft'); await page.keyboard.press(args[0]); break;
     case 'type': await page.keyboard.type(args.join(' ')); ran = 0; break;
     case 'wait': case 'watch': ran = number(args[0], 1, MAX_WAIT_MS, name); break;
     case 'stop': ran = 0; break;
-    default: throw new Error(`unbekannter Befehl "${name}". Es gibt: shot, click X Y, move X Y, drag X1 Y1 X2 Y2, key TASTE, type TEXT, wait MS, watch MS, stop`);
+    default: throw new Error(`unknown command "${name}". There are: shot, click X Y, move X Y, drag X1 Y1 X2 Y2, key KEY, type TEXT, wait MS, watch MS, stop`);
   }
   if (ran > 0) spent[name === 'wait' || name === 'watch' ? name : 'input'] += await advance(ran);
   commands.push(words.join(' '));
@@ -79,7 +79,7 @@ async function answer(words) {
       actions: summary.actions, emptyClicks: summary.emptyClicks, refused: summary.refused, longestRepeat: summary.longestRepeat, topActions: summary.topActions,
       won: ends.filter(end => end === 'won').length, lost: ends.filter(end => end === 'lost').length, errors: [...errors],
     };
-    fs.writeFileSync(path.join(runDir, 'bericht.json'), JSON.stringify(report, null, 1));
+    fs.writeFileSync(path.join(runDir, 'report.json'), JSON.stringify(report, null, 1));
     return { report, dir: runDir };
   }
   const file = path.join(runDir, `${String(++count).padStart(3, '0')}-${name}.png`);

@@ -9,7 +9,7 @@ Urteil des Auftraggebers: $ARGUMENTS
 Trag es zuerst in `docs/entschieden.md` unter „Deine Urteile“ ein: Datum, Stufe, Urteil, sein Satz wörtlich. Streich auf der letzten Übergabekarte den Satz „Noch von keinem Menschen gespielt.“
 
 **weiter**
-1. Liegen Notizen oder Protokolle in `notizen/`: zuerst wie `/notizen`.
+1. Liegen Notizen oder Protokolle in `notes/`: zuerst wie `/notizen`.
 2. Nenn höchstens drei mögliche nächste Runden, je ein Satz, die wichtigste zuerst.
 3. Hat er einen Wunsch genannt, beginn damit wie `/runde`. Sonst beginn mit deinem ersten Vorschlag und sag das in einem Satz. Er kann jederzeit umlenken.
 

@@ -29,7 +29,7 @@ export async function launchBrowser() {
   return chromium.launch();
 }
 
-/** Opens the game. `query` is added to "?test", for example "&spiel=a" or "&seed=7". */
+/** Opens the game. `query` is added to "?test", for example "&game=a" or "&seed=7". */
 export async function openGame(browser, baseUrl, query = '') {
   const context = await browser.newContext({ viewport: VIEW, deviceScaleFactor: 1 });
   const page = await context.newPage();

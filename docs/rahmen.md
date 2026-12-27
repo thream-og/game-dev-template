@@ -39,12 +39,12 @@ Dem Rahmen gehören: **Esc, P, H, N, R, F**, dazu **+ und −**, wenn das Spiel 
 - Alter Spielstand nicht mehr ladbar? `saveVersion` erhöhen.
 
 ## Abgabe
-1. `src/game/probelauf.mjs` spielt den Kern einmal durch, wenn möglich bis zum Ende. Das Tor macht danach ein Bild. Schreib ihn passend zum Spiel um.
+1. `src/game/playthrough.mjs` spielt den Kern einmal durch, wenn möglich bis zum Ende. Das Tor macht danach ein Bild. Schreib ihn passend zum Spiel um.
 2. `npm run gate` endet mit `GATE OK`. Sieh dir die Bilder in `artifacts/shots/` an, bevor du abgibst.
 3. Bericht, höchstens 20 Zeilen: jede Zeile des Steckbriefs als **gebaut, fehlt oder anders**; was du geraten hast; was kaputt ist.
 
 Keine weiteren Tests, keine Programme, die das Spiel spielen, kein Austarieren per Skript. Das kommt erst mit `/ernst`.
 
 ## Varianten und 3D
-- Varianten liegen in `src/varianten/<a|b|c>/` mit eigener `index.ts` und eigener `probelauf.mjs`. Die `id` des Spiels ist der Name des Ordners.
+- Varianten liegen in `src/variants/<a|b|c>/` mit eigener `index.ts` und eigener `playthrough.mjs`. Die `id` des Spiels ist der Name des Ordners.
 - 3D: `npm install three`, den Renderer in `mount` an `ctx.stage` hängen, `preserveDrawingBuffer: true` setzen (für das Bild zur Notiz). Der Rahmen bleibt gleich.

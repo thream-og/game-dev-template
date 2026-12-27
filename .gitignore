@@ -1,8 +1,9 @@
 node_modules/
 dist/
 artifacts/
-notizen/offen/
-notizen/erledigt/
-notizen/protokoll/
+notes/open/
+notes/done/
+notes/log/
+status/round.json
 .claude/settings.local.json
 .DS_Store

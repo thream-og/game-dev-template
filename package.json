@@ -1,5 +1,5 @@
 {
-  "name": "spielvorlage",
+  "name": "game-dev-template",
   "private": true,
   "license": "MIT",
   "version": "0.1.0",
@@ -12,9 +12,9 @@
     "test": "vitest run",
     "gate": "node tools/gate.mjs",
     "play": "node tools/play.mjs",
-    "notizen": "node tools/notizen.mjs",
-    "kosten": "node tools/kosten.mjs",
-    "neues-projekt": "node tools/neues-projekt.mjs"
+    "notes": "node tools/notes.mjs",
+    "budget": "node tools/budget.mjs",
+    "new-project": "node tools/new-project.mjs"
   },
   "devDependencies": {
     "playwright": "1.66.1",

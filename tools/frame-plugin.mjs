@@ -1,4 +1,4 @@
-// Dev server part of the frame: receives the player's notes and the play log and writes them into notizen/.
+// Dev server part of the frame: receives the player's notes and the play log and writes them into notes/.
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -24,7 +24,7 @@ export function framePlugin() {
     name: 'frame-notes',
     configureServer(server) {
       // The gate sends its own test note somewhere else, so it never mixes with the player's notes.
-      const root = process.env.FRAME_NOTES_DIR ?? path.join(server.config.root, 'notizen');
+      const root = process.env.FRAME_NOTES_DIR ?? path.join(server.config.root, 'notes');
       const handle = (route, work) => server.middlewares.use(route, (request, response) => {
         if (request.method !== 'POST') { response.statusCode = 405; response.end(); return; }
         // Only the game's own page may write here: no other website open in the browser can drop files into the project.
@@ -36,7 +36,7 @@ export function framePlugin() {
       });
 
       handle('/__frame/note', note => {
-        const dir = path.join(root, 'offen');
+        const dir = path.join(root, 'open');
         fs.mkdirSync(dir, { recursive: true });
         const name = `${safe(String(note.at).replace(/[:.]/g, '-').slice(0, 19))}-${safe(note.game)}`;
         const { image, ...rest } = note;
@@ -48,7 +48,7 @@ export function framePlugin() {
       });
 
       handle('/__frame/log', body => {
-        const dir = path.join(root, 'protokoll');
+        const dir = path.join(root, 'log');
         fs.mkdirSync(dir, { recursive: true });
         const lines = (Array.isArray(body.entries) ? body.entries : []).map(entry => JSON.stringify(entry)).join('\n');
         if (lines) fs.appendFileSync(path.join(dir, `${safe(body.session)}-${safe(body.game)}.jsonl`), `${lines}\n`);

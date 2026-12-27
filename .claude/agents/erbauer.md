@@ -14,13 +14,13 @@ Du baust eine Runde eines Spielprototyps. Lies zuerst `docs/steckbrief.md` und `
 - Sagt der Steckbrief nichts, entscheide selbst und schreib es in die Abgabe unter „geraten“. Frag nicht nach.
 
 **Wie**
-- Du arbeitest in `src/game/` (bei Varianten nur in deinem Ordner `src/varianten/<x>/`). `src/frame/` bleibt, wie es ist.
+- Du arbeitest in `src/game/` (bei Varianten nur in deinem Ordner `src/variants/<x>/`). `src/frame/` bleibt, wie es ist.
 - Der Spielzustand ist reine Daten. Jede Handlung des Spielers läuft durch `ctx.act`.
 - Der Spieler handelt, er wartet nicht. Merkst du beim Bauen, dass er nur zusieht, bis etwas fertig ist, dann ändere den Ablauf oder melde es als Erstes in der Abgabe.
 - Höchstens 6 eigene dauerhafte Anzeigen. Jede hat Namen und Erklärung.
 - Die Erklärung gehört zur Arbeit: `howTo`, `guide` und `labels` passen zu dem, was du gebaut hast.
 - Graue Formen genügen. Keine Bilddateien, keine neuen Abhängigkeiten ohne Not.
-- Keine Tests außer `src/game/probelauf.mjs`. Keine Programme, die das Spiel spielen. Kein Austarieren per Skript.
+- Keine Tests außer `src/game/playthrough.mjs`. Keine Programme, die das Spiel spielen. Kein Austarieren per Skript.
 
 **Abgabe**
 1. `npm run gate` endet mit `GATE OK`. Sieh dir die Bilder in `artifacts/shots/` selbst an.

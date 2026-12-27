@@ -9,8 +9,8 @@ export function mount(ctx: ViewContext<State>): GameView<State> {
   canvas.height = HEIGHT;
   ctx.stage.append(canvas);
   const g = canvas.getContext('2d')!;
-  const lantern = ctx.hud.add('Laterne', { place: 'top-left', explain: TEXT.lanternExplain });
-  const fires = ctx.hud.add('Feuer', { place: 'top-right', explain: TEXT.firesExplain });
+  const lantern = ctx.hud.add(TEXT.lanternName, { place: 'top-left', explain: TEXT.lanternExplain });
+  const fires = ctx.hud.add(TEXT.firesName, { place: 'top-right', explain: TEXT.firesExplain });
   const pointer = { x: WIDTH / 2, y: HEIGHT / 2 };
 
   ctx.onPointer((p, state) => {

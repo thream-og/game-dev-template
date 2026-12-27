@@ -27,7 +27,7 @@ export function buildSaves(infos: SlotInfo[], mode: 'load' | 'save', choose: (in
   const rows = infos.map(info => {
     const name = info.slot === 'auto' ? T.saves.auto : T.saves.slot(info.slot);
     const detail = info.kind === 'save'
-      ? `${T.saves.minutes(Math.floor(info.blob.playSeconds / 60))} · ${new Date(info.blob.savedAt).toLocaleString('de-AT', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })}`
+      ? `${T.saves.minutes(Math.floor(info.blob.playSeconds / 60))} · ${new Date(info.blob.savedAt).toLocaleString(T.locale, { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })}`
       : '';
     const summary = el('span', { class: 'slot-summary', text: info.kind === 'save' ? info.blob.summary : info.kind === 'old' ? T.saves.old : T.saves.empty });
     const row = el('button', { class: `slot slot-${info.kind}`, attrs: { type: 'button', 'data-action': `slot-${info.slot}` } }, [

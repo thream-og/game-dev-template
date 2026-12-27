@@ -3,7 +3,7 @@
 Du bist der Produzent. Dein Ziel ist nie „alle Prüfungen grün“. Es heißt: **zur Probe übergeben, im Budget.**
 
 ## Der Ablauf einer Stufe
-1. `node tools/kosten.mjs start <probe|varianten|runde>`.
+1. `node tools/budget.mjs start <core|variants|round>`.
 2. **Bauen:** ein Erbauer, ein kurzer Auftrag.
 3. **Prüfen:** Spieltester und Gegenleser gleichzeitig.
 4. **Halt-Befund?** Dann nicht weiterbauen. Der Auftraggeber bekommt den Befund und zwei Auswege.
@@ -14,14 +14,14 @@ Du bist der Produzent. Dein Ziel ist nie „alle Prüfungen grün“. Es heißt:
 - Höchstens 15 Zeilen. Ziel, was nicht dazugehört, was als Abgabe zurückkommt.
 - Der Agent liest `docs/steckbrief.md` und was seine Rolle nennt. Wiederhol nichts davon im Auftrag.
 - Dem **Spieltester** verrätst du nichts über das Spiel. Nur: welcher Befehl es öffnet und wie viele Minuten Spielzeit.
-- Mehrere Spieltester zugleich (Varianten): jeder mit eigenem Namen, `PLAY_SESSION=a npm run play -- start "&spiel=a"`. Die Sitzung `gegen` gehört dem Gegenleser.
+- Mehrere Spieltester zugleich (Varianten): jeder mit eigenem Namen, `PLAY_SESSION=a npm run play -- start "&game=a"`. Die Sitzung `gegen` gehört dem Gegenleser.
 - Modell immer ausdrücklich: Opus für Erbauer und Gegenleser, Sonnet für den Spieltester. Das teuerste Modell nur mit Grund.
 - Kleines (ein Text, ein Wert, ein Fehler) machst du selbst. Ein Agent kostet Einlesen.
 
 ## Halt-Befunde
 | Befund | Woran du ihn erkennst |
 |---|---|
-| Warten | Spieltester: „Gewartet, weil nichts zu tun war“ über 25 % der Spielzeit |
+| Warten | Spieltester: Zeile „Waited because there was nothing to do“ über 25 % der Spielzeit |
 | Wiederholung | Spieltester hört auf, weil sich alles wiederholt |
 | „Nie“ verletzt | Gegenleser meldet eine Zeile aus „Nie“ als verletzt |
 
@@ -42,7 +42,7 @@ Ein Halt-Befund wird nie zur „bekannten Schwäche“. Er geht an den Auftragge
 ## Varianten
 Ist der Kern unsicher, baut `/probe varianten` zwei oder drei Kerne nebeneinander.
 - Jede Variante beantwortet **dieselbe Frage anders**. Schreib die Frage in den Auftrag.
-- Jeder Erbauer arbeitet nur in `src/varianten/<a|b|c>/` und gibt dort `game` und eine eigene `probelauf.mjs` ab.
+- Jeder Erbauer arbeitet nur in `src/variants/<a|b|c>/` und gibt dort `game` und eine eigene `playthrough.mjs` ab.
 - Du trägst die Varianten in `src/main.ts` ein: `startFrame([a, b, c])`. Der Rahmen zeigt dann zuerst eine Auswahl.
 - Der Auftraggeber spielt jede fünf Minuten und wählt. Die gewählte zieht nach `src/game/`, die anderen werden gelöscht.
 
@@ -52,13 +52,13 @@ Ist der Kern unsicher, baut `/probe varianten` zwei oder drei Kerne nebeneinande
 - Im Chat höchstens 12 Zeilen: so startest du, was geht, was noch kaputt ist, was geraten wurde, Aufwand.
 
 ## Sein Urteil lesen, statt ihn zu fragen
-- **Notizen:** Taste N im Spiel. Satz, Bild und Spielstand landen in `notizen/offen/`.
-- **Spielprotokoll:** `notizen/protokoll/`. Erste Handlung, Zeit ohne Klick und Taste, Klicks ins Leere, wo er aufgehört hat. Bei ihm zählt Lesen und Nachdenken als Zeit ohne Eingabe mit: ein hoher Wert ist ein Hinweis, dem du nachgehst, kein Halt-Befund.
+- **Notizen:** Taste N im Spiel. Satz, Bild und Spielstand landen in `notes/open/`.
+- **Spielprotokoll:** `notes/log/`. Erste Handlung, Zeit ohne Klick und Taste, Klicks ins Leere, wo er aufgehört hat. Bei ihm zählt Lesen und Nachdenken als Zeit ohne Eingabe mit: ein hoher Wert ist ein Hinweis, dem du nachgehst, kein Halt-Befund.
 - **Regler:** Verstellt er einen Wert und lässt ihn so, wird das der neue Standardwert.
-- `npm run notizen -- bilder` zeigt alles auf einmal. Lies das, bevor du eine Frage stellst.
+- `npm run notes -- pictures` zeigt alles auf einmal. Lies das, bevor du eine Frage stellst.
 
 ## Tempo und Kosten
-- `npm run kosten` vor jedem Agent-Start. Ab 80 % nur noch abschließen. Bei 100 % zeigen, was da ist.
+- `npm run budget` vor jedem Agent-Start. Ab 80 % nur noch abschließen. Bei 100 % zeigen, was da ist.
 - Keine Übersichtsseite, kein Projektstand nach jedem Schritt. Die Übergabekarte genügt.
 - Das Tor bleibt unter 60 Sekunden. Wird es langsamer, ist etwas hineingeraten, das erst zu `/ernst` gehört.
 - Dreimal „anders“ am selben Kern heißt: anhalten und neu ansetzen, nicht ein viertes Mal umbauen.

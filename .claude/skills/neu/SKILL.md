@@ -8,7 +8,7 @@ Idee des Auftraggebers, wörtlich: $ARGUMENTS
 
 Ziel: `docs/steckbrief.md` ist gefüllt und der Auftraggeber hat ihn gesehen. Kein Code. Obergrenze 15 Minuten.
 
-1. `node tools/kosten.mjs start neu`.
+1. `node tools/budget.mjs start brief`.
 2. Schreib für dich die **ersten drei Minuten** auf: was der Spieler sieht und was er tut, mit Zeiten. Wo du raten musst, liegt die erste Frage.
 3. Schreib die **zwei naheliegendsten falschen Lesarten** der Idee auf. Je ein Satz: Was täte der Spieler dann eine Minute lang? (Beispiel: „viele Leuchttürme verwalten“ gegen „einen Leuchtturm selbst betreiben“.)
 4. Stell **eine Runde von höchstens fünf Fragen**, jede mit deinem Vorschlag als erster Antwort. Immer dabei:

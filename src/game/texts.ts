@@ -1,6 +1,8 @@
 // All visible texts of the example game. German, short.
 export const TEXT = {
   title: 'Funkenfang',
+  lanternName: 'Laterne',
+  firesName: 'Feuer',
   tagline: 'Fang treibende Funken und entzünde damit drei Leuchtfeuer.',
   lantern: (have: number, cap: number) => `Laterne ${have} / ${cap}`,
   lanternExplain: 'So viele Funken trägst du gerade. Mehr passen nicht hinein.',

@@ -18,7 +18,7 @@ Spielprototyp im Browser. Gebaut wird in kleinen Stufen. Jede endet damit, dass 
 
 ## Fest
 1. **Der Auftraggeber spielt nach jeder Stufe.** Keine nächste Stufe ohne sein Urteil.
-2. **Keine Obergrenze wird überschritten.** Vor jedem Agent-Start `npm run kosten`. Ist sie erreicht: zeigen, was da ist.
+2. **Keine Obergrenze wird überschritten.** Vor jedem Agent-Start `npm run budget`. Ist sie erreicht: zeigen, was da ist.
 3. **`docs/steckbrief.md` ist der Maßstab.** Die Worte des Auftraggebers werden nie umgeschrieben.
 4. **Halt-Befunde halten den Bau an:** Der Spieltester muss über ein Viertel der Spielzeit warten, er hört wegen Wiederholung auf, oder ein „Nie“ ist verletzt.
 5. **Der Rahmen bleibt ganz:** Startbildschirm, Speichern und Laden, Erklärung, Pause, Notiztaste, Regler. Höchstens 7 dauerhafte Anzeigen.

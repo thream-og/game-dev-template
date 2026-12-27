@@ -5,7 +5,7 @@ import { TEXT } from './texts';
 import { mount } from './view';
 
 export const game: GameDefinition<State> = {
-  id: 'funkenfang',
+  id: 'example',
   title: TEXT.title,
   tagline: TEXT.tagline,
   saveVersion: 1,
@@ -16,7 +16,7 @@ export const game: GameDefinition<State> = {
   guide: [
     { id: 'catch', text: TEXT.guide.catch, done: state => state.caught > 0 },
     { id: 'pour', text: TEXT.guide.pour, done: state => state.beacons.some(beacon => beacon.have > 0) },
-    { id: 'all', text: TEXT.guide.all, done: state => litCount(state) >= 2, at: 'Laterne' },
+    { id: 'all', text: TEXT.guide.all, done: state => litCount(state) >= 2, at: TEXT.lanternName },
   ],
   tweaks: [
     { id: 'drift', label: TEXT.tweaks.drift, min: 40, max: 320, step: 10, value: 110 },

@@ -6,13 +6,20 @@ Von hier startet jedes neue Spielprojekt. Die Vorlage bringt zwei Dinge mit:
 2. **Ein Vorgehen** für Claude Code: kleine Stufen mit fester Obergrenze. Jede endet damit, dass du spielst.
 
 ## Neues Projekt beginnen
+**Liegt die Vorlage schon auf dem Rechner,** im Ordner der Vorlage:
 ```
-node tools/neues-projekt.mjs meinspiel
+node tools/new-project.mjs meinspiel
 ```
-Das legt `../meinspiel` an, mit eigener Git-Geschichte. Den Ordner in Claude Code öffnen, einmal `npm install`, dann:
+Das legt daneben den Ordner `meinspiel` an, mit eigener Git-Geschichte.
+
+**Sonst** einen leeren Ordner in Claude Code öffnen und im Chat sagen:
+> Hol die Vorlage von github.com/thream-og/game-dev-template, Zweig de, in diesen Ordner. Ohne deren Git-Geschichte, mit eigenem neuen Git. Dann npm install.
+
+**Danach in beiden Fällen:** den neuen Ordner in Claude Code öffnen, einmal `npm install`, und **einen neuen Chat beginnen**. Erst ein Chat, der in diesem Ordner beginnt, kennt die Regeln und die Befehle. Dort:
 ```
 /neu Ein Spiel über ...
 ```
+Die englische Fassung dieser Vorlage liegt im Zweig `main`.
 
 ## Die Befehle
 | Befehl | Was passiert | Dein Anteil |
@@ -36,7 +43,7 @@ Das legt `../meinspiel` an, mit eigener Git-Geschichte. Den Ordner in Claude Cod
 | **Esc** | Menü: speichern, laden, Erklärung, Einstellungen |
 | **P** · **F** | Pause · Vollbild |
 
-Du musst nach dem Spielen nichts erklären. Notizen und Spielprotokoll liegen in `notizen/` und werden gelesen.
+Du musst nach dem Spielen nichts erklären. Notizen und Spielprotokoll liegen in `notes/` und werden gelesen.
 
 ## Was fest ist
 Steht auf einer Seite in [CLAUDE.md](CLAUDE.md). Das Wichtigste:
@@ -53,6 +60,7 @@ Das Vorgehen ist aus einem eigenen, zu schwer geratenen Versuch entstanden. Zwei
 
 ## Technik
 Browser, TypeScript, Vite. 2D als Standard, 3D ist vorbereitet. Gebraucht wird Node ab Version 22.18.
+Auf einem neuen Rechner einmal `npx playwright install chromium`, damit Prüfung und Testspieler einen Browser haben.
 `npm run gate` prüft in wenigen Sekunden, ob alles startet, der Rahmen ganz ist und die Texte lesbar sind.
 Das Beispielspiel „Funkenfang“ in `src/game/` zeigt nur, dass der Rahmen läuft. `/probe` ersetzt es.
 

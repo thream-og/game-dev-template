@@ -97,11 +97,11 @@ export class Frame {
     this.stage.addEventListener('contextmenu', event => event.preventDefault());
     this.exposeForTools();
 
-    const wanted = games.find(game => game.id === this.params.get('spiel'));
+    const wanted = games.find(game => game.id === this.params.get('game'));
     if (games.length > 1 && !wanted) this.showVariants();
     else {
       this.select(wanted ?? games[0]!);
-      if (this.params.has('neu')) this.newGame(); else this.showStart();
+      if (this.params.has('new')) this.newGame(); else this.showStart();
     }
     requestAnimationFrame(this.tick);
   }
@@ -192,6 +192,7 @@ export class Frame {
     this.sounds.volume = this.settings.volume;
     this.tweaks = new Tweaks(this.storage, game.id, game.tweaks ?? []);
     document.title = game.title;
+    document.documentElement.lang = T.lang;
   }
 
   private showVariants(): void {
@@ -461,7 +462,7 @@ export class Frame {
   }
 
   private downloadNotes(): void {
-    const link = el('a', { attrs: { href: URL.createObjectURL(new Blob([JSON.stringify(this.localNotes(), null, 1)], { type: 'application/json' })), download: `${this.game.id}-notizen.json` } });
+    const link = el('a', { attrs: { href: URL.createObjectURL(new Blob([JSON.stringify(this.localNotes(), null, 1)], { type: 'application/json' })), download: `${this.game.id}-notes.json` } });
     link.click();
     URL.revokeObjectURL(link.href);
   }

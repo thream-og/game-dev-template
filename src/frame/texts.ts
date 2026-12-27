@@ -1,6 +1,10 @@
 // Everything the frame says to the player. German, short, no jargon.
 
 export const T = {
+  /** How dates are written in the save slots. */
+  locale: 'de-AT',
+  /** Language of the page, for screen readers and hyphenation. */
+  lang: 'de',
   menu: {
     continue: 'Weiterspielen',
     newGame: 'Neues Spiel',
